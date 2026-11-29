@@ -1,4 +1,4 @@
-#лабораторка 4. вариант 9
+# лабораторка 4
 
 n = int(input("Введите количество элементов массива n: "))
 
@@ -9,10 +9,9 @@ for i in range(n):
     A.append(x)
 
 print("Исходный массив A:")
-for i in range(n):
-    print(f"A[{i}] = {A[i]:.3f}")
+print(" ".join(f"{x:.3f}" for x in A))
 
-# 1 максимальный по модулю элемент
+# 1. Максимальный по модулю элемент
 max_abs = abs(A[0])
 max_index = 0
 
@@ -24,7 +23,7 @@ for i in range(1, n):
 print(f"Максимальный по модулю элемент: A[{max_index}] = {A[max_index]:.3f}")
 print(f"Его модуль: {max_abs:.3f}")
 
-# 2 сумма между первым и вторым положительными элементами
+# 2. Сумма между первым и вторым положительными элементами
 first_pos = -1
 second_pos = -1
 
@@ -42,11 +41,12 @@ else:
     s = 0.0
     for i in range(first_pos + 1, second_pos):
         s += A[i]
+
     print(f"Первый положительный: A[{first_pos}] = {A[first_pos]:.3f}")
     print(f"Второй положительный: A[{second_pos}] = {A[second_pos]:.3f}")
     print(f"Сумма между ними: {s:.3f}")
 
-# 3 нули — в конец
+# 3. Перенос нулей в конец массива
 B = []
 zeros = []
 
@@ -59,5 +59,4 @@ for i in range(n):
 A = B + zeros
 
 print("Преобразованный массив A:")
-for i in range(n):
-    print(f"A[{i}] = {A[i]:.3f}")
+print(" ".join(f"{x:.3f}" for x in A))
